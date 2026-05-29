@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranay Nelli — Mechanical Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --paper: #f5f2eb;
+    --cream: #ede9df;
+    --rust: #b84a2e;
+    --steel: #2a4a6b;
+    --gold: #c9963a;
+    --muted: #7a7060;
+    --line: #d4cfc4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--rust);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--rust);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.35s ease, opacity 0.2s;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(245,242,235,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    position: relative;
+  }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.2rem, 5.5vw, 5.8rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--rust);
+  }
+  .hero-desc {
+    margin-top: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 440px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.8rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.65s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.85rem 2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--rust); transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    padding: 0.85rem 2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  /* hero right — blueprint visual */
+  .hero-right {
+    background: var(--steel);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .blueprint-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .blueprint-circle {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    animation: spin 30s linear infinite;
+  }
+  .blueprint-circle:nth-child(1) { width: 340px; height: 340px; }
+  .blueprint-circle:nth-child(2) { width: 520px; height: 520px; animation-direction: reverse; animation-duration: 45s; }
+  .blueprint-circle:nth-child(3) { width: 700px; height: 700px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-badge {
+    position: relative; z-index: 2;
+    text-align: center;
+    animation: fadeIn 1s 1s both;
+  }
+  .badge-icon {
+    width: 100px; height: 100px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.8rem;
+  }
+  .badge-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: white;
+    letter-spacing: 0.02em;
+  }
+  .badge-sub {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.5rem;
+  }
+  .hero-tools {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 0.6rem; z-index: 2;
+  }
+  .tool-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.3rem 0.7rem;
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 3rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--cream); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--line);
+    border: 1.5px solid var(--line);
+  }
+  .skill-card {
+    background: var(--cream);
+    padding: 2rem 1.8rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: white; }
+  .skill-card-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .skill-card-title {
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.8rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 0.25rem 0.6rem;
+  }
+  .skill-tag.highlight {
+    background: var(--steel);
+    color: white;
+    border-color: var(--steel);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--paper); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--line);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 3.5rem;
+    opacity: 0; transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .timeline-item.visible { opacity: 1; transform: none; }
+  .timeline-dot {
+    position: absolute; left: -2.38rem; top: 0.3rem;
+    width: 10px; height: 10px;
+    background: var(--rust);
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+  }
+  .tl-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
+  .tl-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .tl-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-top: 0.3rem;
+  }
+  .tl-company {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .tl-bullets { list-style: none; }
+  .tl-bullets li {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+    padding: 0.2rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .tl-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--line);
+  }
+  .tl-bullets li strong { color: var(--ink); font-weight: 500; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--ink); }
+  #projects .section-title { color: var(--paper); }
+  #projects .section-label { color: var(--gold); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.07);
+  }
+  .project-card {
+    background: var(--ink);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+  .project-card:hover { background: #1a1e2a; }
+  .proj-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+  }
+  .proj-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: white;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .proj-desc {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 1.5rem;
+  }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .proj-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    border: 1px solid rgba(201,150,58,0.3);
+    padding: 0.25rem 0.65rem;
+  }
+  .proj-metric {
+    display: inline-block;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    margin-top: 1.5rem;
+  }
+  .proj-metric-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--paper); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .edu-card {
+    border: 1.5px solid var(--line);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .edu-card:hover { border-color: var(--steel); transform: translateY(-3px); }
+  .edu-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--steel);
+  }
+  .edu-degree {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+  .edu-school {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+  }
+  .edu-meta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .edu-meta span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    background: var(--cream);
+    padding: 0.25rem 0.65rem;
+  }
+  .edu-cgpa {
+    margin-top: 1.2rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--steel);
+  }
+  .edu-cgpa-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  /* ── CERTS ── */
+  #certifications { background: var(--cream); }
+  .certs-list { display: flex; flex-direction: column; gap: 0; }
+  .cert-row {
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding-left 0.2s;
+  }
+  .cert-row:hover { padding-left: 0.8rem; }
+  .cert-icon {
+    width: 36px; height: 36px;
+    background: var(--steel);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .cert-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .cert-issuer {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--steel);
+    color: white;
+    text-align: center;
+    padding: 6rem 4rem;
+  }
+  #contact .section-label { color: var(--gold); }
+  #contact .section-title { color: white; margin-bottom: 1rem; }
+  .contact-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.75rem 1.4rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--muted);
+    text-align: center;
+    padding: 1.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── CAD MODELS ── */
+  #cad-models { background: var(--cream); }
+  .cad-intro {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 640px;
+    margin-bottom: 3rem;
+  }
+  .cad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2rem;
+  }
+  .cad-card {
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+  .cad-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    border-color: var(--steel);
+  }
+  .cad-viewer {
+    width: 100%;
+    height: 260px;
+    background: var(--steel);
+    position: relative;
+    overflow: hidden;
+    cursor: grab;
+  }
+  .cad-viewer:active { cursor: grabbing; }
+  .cad-viewer canvas { display: block; width: 100% !important; height: 100% !important; }
+  .cad-viewer-label {
+    position: absolute;
+    bottom: 0.6rem; left: 50%; transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .cad-body { padding: 1.6rem; }
+  .cad-model-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .cad-model-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+  .cad-model-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+  .cad-specs {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .cad-spec {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 0.2rem 0.55rem;
+    letter-spacing: 0.05em;
+  }
+  .cad-controls {
+    display: flex; gap: 0.5rem; margin-top: 1rem;
+  }
+  .cad-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 0.35rem 0.8rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .cad-btn:hover { background: var(--steel); color: white; border-color: var(--steel); }
+  .cad-btn.active { background: var(--rust); color: white; border-color: var(--rust); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 300px; }
+    .hero-left { padding: 4rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .projects-grid, .edu-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Pranay Nelli</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#cad-models">CAD Models</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">// Mechanical Engineer · CAD · Simulation · Design</p>
+    <h1 class="hero-name">Pranay<br><em>Nelli</em></h1>
+    <p class="hero-desc">M.Sc. Advanced Mechanical Engineering · University of Leicester. Specialised in CAD-driven product design, FEA/CFD simulation, and manufacturing-aware engineering. Based in Hyderabad, India.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="mailto:Pranaynelli@gmail.com" class="btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">6.9</div>
+        <div class="stat-label">M.Sc. CGPA</div>
+      </div>
+      <div>
+        <div class="stat-num">25%</div>
+        <div class="stat-label">Lift Capacity Gain</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Process Accuracy</div>
+      </div>
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">CAD Tools</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="blueprint-bg"></div>
+    <div class="blueprint-circle"></div>
+    <div class="blueprint-circle"></div>
+    <div class="blueprint-circle"></div>
+    <div class="hero-badge">
+      <div class="badge-icon">⚙️</div>
+      <div class="badge-title">Mechanical Engineer</div>
+      <div class="badge-sub">Design · Simulate · Build</div>
+    </div>
+    <div class="hero-tools">
+      <span class="tool-chip">SOLIDWORKS</span>
+      <span class="tool-chip">ANSYS</span>
+      <span class="tool-chip">CATIA V5</span>
+      <span class="tool-chip">Inventor</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label">// 02 · Competencies</p>
+    <h2 class="section-title">Core Skills</h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-card-icon">🖥️</div>
+      <div class="skill-card-title">CAD & Design</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">SOLIDWORKS</span>
+        <span class="skill-tag highlight">CATIA V5</span>
+        <span class="skill-tag highlight">Autodesk Inventor</span>
+        <span class="skill-tag">AutoCAD</span>
+        <span class="skill-tag">Fusion 360</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔬</div>
+      <div class="skill-card-title">CAE & Simulation</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">ANSYS Fluent</span>
+        <span class="skill-tag highlight">FEA</span>
+        <span class="skill-tag">Thermal Analysis</span>
+        <span class="skill-tag">CFD</span>
+        <span class="skill-tag">COMSOL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🏭</div>
+      <div class="skill-card-title">Product Engineering</div>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">DFM</span>
+        <span class="skill-tag highlight">DFMEA</span>
+        <span class="skill-tag">GD&T</span>
+        <span class="skill-tag">Poka-Yoke</span>
+        <span class="skill-tag">Tolerance Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔩</div>
+      <div class="skill-card-title">Materials & Mfg.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Injection Moulding</span>
+        <span class="skill-tag">Sheet Metal</span>
+        <span class="skill-tag">Rapid Prototyping</span>
+        <span class="skill-tag">Plastic Components</span>
+        <span class="skill-tag">Castings</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">💻</div>
+      <div class="skill-card-title">Programming & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">MATLAB</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">MS Excel</span>
+        <span class="skill-tag">C</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🤝</div>
+      <div class="skill-card-title">Professional Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Cross-functional Collaboration</span>
+        <span class="skill-tag">Team Leadership</span>
+        <span class="skill-tag">Project Management</span>
+        <span class="skill-tag">Technical Documentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">// 03 · Career</p>
+  <h2 class="section-title reveal">Experience</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-header">
+        <div class="tl-role">Mechanical Design Intern</div>
+        <div class="tl-date">Mar 2021 – Jun 2021</div>
+      </div>
+      <div class="tl-company">CIPET · Hyderabad, India</div>
+      <ul class="tl-bullets">
+        <li>Designed and developed plastic components in <strong>SOLIDWORKS</strong> aligned with manufacturing and tooling constraints.</li>
+        <li>Created 3D CAD models, assemblies, and detailed drawings for <strong>injection moulded parts</strong>, ensuring dimensional accuracy.</li>
+        <li>Applied <strong>DFM principles</strong> including material selection and mould feasibility across the product development lifecycle.</li>
+        <li>Contributed to engineering release documentation supporting traceability and design review processes.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-header">
+        <div class="tl-role">Operations & Admin Coordinator</div>
+        <div class="tl-date">May 2024 – Dec 2025</div>
+      </div>
+      <div class="tl-company">Howard Tenens · Ashby-de-la-Zouch, UK</div>
+      <ul class="tl-bullets">
+        <li>Managed a team of <strong>10+ personnel</strong>, achieving operational targets through structured leadership and performance coaching.</li>
+        <li>Implemented process improvements that enhanced workflow efficiency and reduced operational delays.</li>
+        <li>Coordinated with multiple departments ensuring seamless execution and cross-functional integration.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-header">
+        <div class="tl-role">Fulfilment Associate</div>
+        <div class="tl-date">Oct 2024 – Feb 2025</div>
+      </div>
+      <div class="tl-company">Amazon · Lutterworth, UK</div>
+      <ul class="tl-bullets">
+        <li>Improved order accuracy to <strong>98%</strong> through implementation of barcode-based tracking systems.</li>
+        <li>Increased customer satisfaction by <strong>15%</strong> through timely delivery and proactive communication.</li>
+        <li>Applied root cause analysis to resolve process inefficiencies, demonstrating structured problem-solving.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">// 04 · Engineering Work</p>
+  <h2 class="section-title reveal">Featured Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="proj-num">PROJECT — 01</div>
+      <div class="proj-title">Thermal Simulation of Graphene Battery</div>
+      <div class="proj-desc">Developed CAD geometry and performed full thermal and CFD simulation using ANSYS Fluent. Evaluated multiple operating conditions including varying coolant mass flow rates to validate design against performance requirements and ensure operational safety.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">ANSYS Fluent</span>
+        <span class="proj-tag">CFD</span>
+        <span class="proj-tag">Thermal Analysis</span>
+        <span class="proj-tag">Design Optimisation</span>
+      </div>
+      <div>
+        <div class="proj-metric">Max η</div>
+        <div class="proj-metric-label">Thermal efficiency achieved</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-num">PROJECT — 02</div>
+      <div class="proj-title">Pneumatic Exoskeleton Arm Development</div>
+      <div class="proj-desc">Designed mechanical components in SOLIDWORKS and validated structural performance using ANSYS FEA. Led a team of 5 through the full development cycle — prototype fabrication, assembly, and iterative performance testing.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">SOLIDWORKS</span>
+        <span class="proj-tag">ANSYS FEA</span>
+        <span class="proj-tag">Pneumatic Systems</span>
+        <span class="proj-tag">Team Leadership</span>
+      </div>
+      <div>
+        <div class="proj-metric">+25%</div>
+        <div class="proj-metric-label">Lifting capacity vs. baseline</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CAD MODELS -->
+<section id="cad-models">
+  <p class="section-label reveal">// 04.5 · 3D Design Gallery</p>
+  <h2 class="section-title reveal">CAD Models</h2>
+  <p class="cad-intro reveal">Interactive 3D representations of mechanical components I have designed using SOLIDWORKS, CATIA V5 and Autodesk Inventor. Drag to rotate · Scroll to zoom.</p>
+  <div class="cad-grid">
+
+    <!-- SHAFT -->
+    <div class="cad-card reveal">
+      <div class="cad-viewer" id="viewer-shaft">
+        <span class="cad-viewer-label">Drag to Rotate · Scroll to Zoom</span>
+      </div>
+      <div class="cad-body">
+        <div class="cad-model-tag">CAD Model — 01</div>
+        <div class="cad-model-title">Stepped Transmission Shaft</div>
+        <div class="cad-model-desc">Precision-engineered stepped shaft designed for rotary power transmission. Includes keyways, shoulder fillets, and tolerance-controlled diameters for bearing and gear seating per ISO 286 standards.</div>
+        <div class="cad-specs">
+          <span class="cad-spec">SOLIDWORKS</span>
+          <span class="cad-spec">GD&T</span>
+          <span class="cad-spec">ISO 286</span>
+          <span class="cad-spec">Steel AISI 4340</span>
+        </div>
+        <div class="cad-controls">
+          <button class="cad-btn active" onclick="setWireframe('shaft', false, this)">Solid</button>
+          <button class="cad-btn" onclick="setWireframe('shaft', true, this)">Wireframe</button>
+          <button class="cad-btn" onclick="resetCamera('shaft')">Reset View</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROBOTIC ARM -->
+    <div class="cad-card reveal">
+      <div class="cad-viewer" id="viewer-arm">
+        <span class="cad-viewer-label">Drag to Rotate · Scroll to Zoom</span>
+      </div>
+      <div class="cad-body">
+        <div class="cad-model-tag">CAD Model — 02</div>
+        <div class="cad-model-title">Pneumatic Robotic Arm</div>
+        <div class="cad-model-desc">Multi-link robotic arm assembly developed for the Pneumatic Exoskeleton project. Features revolute joints, structural aluminium links, and end-effector mount — validated via ANSYS FEA for load conditions.</div>
+        <div class="cad-specs">
+          <span class="cad-spec">SOLIDWORKS</span>
+          <span class="cad-spec">ANSYS FEA</span>
+          <span class="cad-spec">Pneumatic</span>
+          <span class="cad-spec">Aluminium 6061</span>
+        </div>
+        <div class="cad-controls">
+          <button class="cad-btn active" onclick="setWireframe('arm', false, this)">Solid</button>
+          <button class="cad-btn" onclick="setWireframe('arm', true, this)">Wireframe</button>
+          <button class="cad-btn" onclick="resetCamera('arm')">Reset View</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BATTERY -->
+    <div class="cad-card reveal">
+      <div class="cad-viewer" id="viewer-battery">
+        <span class="cad-viewer-label">Drag to Rotate · Scroll to Zoom</span>
+      </div>
+      <div class="cad-body">
+        <div class="cad-model-tag">CAD Model — 03</div>
+        <div class="cad-model-title">Graphene Battery Module</div>
+        <div class="cad-model-desc">CAD geometry of the graphene battery module used in thermal simulation. Designed with internal coolant channels and tab geometry to support ANSYS Fluent CFD analysis under multiple flow rate operating conditions.</div>
+        <div class="cad-specs">
+          <span class="cad-spec">Autodesk Inventor</span>
+          <span class="cad-spec">ANSYS Fluent</span>
+          <span class="cad-spec">CFD</span>
+          <span class="cad-spec">Graphene Cell</span>
+        </div>
+        <div class="cad-controls">
+          <button class="cad-btn active" onclick="setWireframe('battery', false, this)">Solid</button>
+          <button class="cad-btn" onclick="setWireframe('battery', true, this)">Wireframe</button>
+          <button class="cad-btn" onclick="resetCamera('battery')">Reset View</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label reveal">// 05 · Academic</p>
+  <h2 class="section-title reveal">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-degree">M.Sc. Advanced Mechanical Engineering</div>
+      <div class="edu-school">University of Leicester · Leicester, UK</div>
+      <div class="edu-meta">
+        <span>Graduated Jan 2024</span>
+        <span>High Merit</span>
+      </div>
+      <div class="edu-cgpa">6.9<span style="font-size:1rem;color:var(--muted)">/10</span></div>
+      <div class="edu-cgpa-label">Cumulative GPA</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-degree">B.E. Mechanical Engineering</div>
+      <div class="edu-school">Anurag Group of Institutions · JNTUH, Hyderabad</div>
+      <div class="edu-meta">
+        <span>Graduated Jul 2021</span>
+        <span>Hyderabad, India</span>
+      </div>
+      <div style="margin-top:1.5rem;font-size:0.88rem;color:var(--muted);line-height:1.6">
+        Strong foundation in mechanical systems, thermodynamics, fluid mechanics, and manufacturing processes. Active member of ISHRAE (2019–2020).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <p class="section-label reveal">// 06 · Credentials</p>
+  <h2 class="section-title reveal">Certifications</h2>
+  <div class="certs-list reveal">
+    <div class="cert-row">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">SolidWorks Professional Certification</div>
+        <div class="cert-issuer">Dassault Systèmes</div>
+      </div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">CATIA V5 Certification</div>
+        <div class="cert-issuer">Coursera</div>
+      </div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">AutoCAD Mechanical 3D Modelling — Certified Professional</div>
+        <div class="cert-issuer">Coursera</div>
+      </div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">PLC and Industrial Automation Certification</div>
+        <div class="cert-issuer">LinkedIn Learning</div>
+      </div>
+    </div>
+    <div class="cert-row">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">Rapid Prototyping of Product Design</div>
+        <div class="cert-issuer">Coursera</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">// 07 · Connect</p>
+  <h2 class="section-title">Let's Work Together</h2>
+  <p class="contact-sub">Open to Mechanical / Project Engineer roles in India. Available for design collaborations, technical discussions, and new opportunities.</p>
+  <div class="contact-links">
+    <a href="mailto:Pranaynelli@gmail.com" class="contact-link">✉ Pranaynelli@gmail.com</a>
+    <a href="tel:+919177121729" class="contact-link">📞 +91 9177121729</a>
+    <a href="https://linkedin.com/in/pranay-nelli-6a1ab1206" target="_blank" class="contact-link">in LinkedIn</a>
+    <a href="#" class="contact-link">📍 Hyderabad, India</a>
+  </div>
+</section>
+
+<footer>© 2026 Pranay Nelli · Mechanical Engineer · Hyderabad, India</footer>
+
+<!-- THREE.JS 3D VIEWERS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ── Shared viewer state ──────────────────────────────────────────
+const viewers = {};
+
+function createViewer(id, buildScene) {
+  const container = document.getElementById('viewer-' + id);
+  if (!container) return;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  container.insertBefore(renderer.domElement, container.firstChild);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1e3452);
+
+  // Grid lines (blueprint feel)
+  const gridHelper = new THREE.GridHelper(10, 20, 0x2a5080, 0x1a3a5c);
+  gridHelper.position.y = -1.5;
+  scene.add(gridHelper);
+
+  // Lights
+  const ambient = new THREE.AmbientLight(0xffffff, 0.45);
+  scene.add(ambient);
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+  dirLight.position.set(5, 8, 5);
+  dirLight.castShadow = true;
+  scene.add(dirLight);
+  const rimLight = new THREE.DirectionalLight(0x4488cc, 0.4);
+  rimLight.position.set(-4, 2, -4);
+  scene.add(rimLight);
+
+  const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 100);
+  camera.position.set(4, 3, 5);
+  camera.lookAt(0, 0, 0);
+
+  const meshes = buildScene(scene);
+
+  // Orbit controls (manual)
+  let isDown = false, lastX = 0, lastY = 0;
+  let rotX = 0.3, rotY = 0.4, zoom = 5;
+  const pivot = new THREE.Object3D();
+  scene.add(pivot);
+
+  function updateCamera() {
+    camera.position.x = zoom * Math.sin(rotY) * Math.cos(rotX);
+    camera.position.y = zoom * Math.sin(rotX);
+    camera.position.z = zoom * Math.cos(rotY) * Math.cos(rotX);
+    camera.lookAt(0, 0, 0);
+  }
+  updateCamera();
+
+  container.addEventListener('mousedown', e => { isDown = true; lastX = e.clientX; lastY = e.clientY; e.preventDefault(); });
+  window.addEventListener('mouseup', () => { isDown = false; });
+  window.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    rotY += (e.clientX - lastX) * 0.01;
+    rotX += (e.clientY - lastY) * 0.008;
+    rotX = Math.max(-1.2, Math.min(1.2, rotX));
+    lastX = e.clientX; lastY = e.clientY;
+    updateCamera();
+  });
+  container.addEventListener('wheel', e => {
+    zoom = Math.max(2.5, Math.min(14, zoom + e.deltaY * 0.01));
+    updateCamera();
+    e.preventDefault();
+  }, { passive: false });
+
+  // Touch
+  let lastTouchX = 0, lastTouchY = 0;
+  container.addEventListener('touchstart', e => { lastTouchX = e.touches[0].clientX; lastTouchY = e.touches[0].clientY; }, { passive: true });
+  container.addEventListener('touchmove', e => {
+    rotY += (e.touches[0].clientX - lastTouchX) * 0.012;
+    rotX += (e.touches[0].clientY - lastTouchY) * 0.009;
+    rotX = Math.max(-1.2, Math.min(1.2, rotX));
+    lastTouchX = e.touches[0].clientX; lastTouchY = e.touches[0].clientY;
+    updateCamera();
+    e.preventDefault();
+  }, { passive: false });
+
+  viewers[id] = { renderer, scene, camera, meshes, updateCamera, rotX, rotY, zoom,
+    setRotX: v => { rotX = v; }, setRotY: v => { rotY = v; }, setZoom: v => { zoom = v; },
+    getState: () => ({ rotX, rotY, zoom }),
+    resetFn: () => { rotX = 0.3; rotY = 0.4; zoom = 5; updateCamera(); }
+  };
+
+  let animId;
+  function animate() {
+    animId = requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // Resize
+  const ro = new ResizeObserver(() => {
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    camera.aspect = container.clientWidth / container.clientHeight;
+    camera.updateProjectionMatrix();
+  });
+  ro.observe(container);
+}
+
+// ── Helper: metal material ────────────────────────────────────────
+function metalMat(hex, roughness = 0.3) {
+  return new THREE.MeshStandardMaterial({ color: hex, metalness: 0.8, roughness });
+}
+function plasticMat(hex, roughness = 0.55) {
+  return new THREE.MeshStandardMaterial({ color: hex, metalness: 0.1, roughness });
+}
+
+// ── SHAFT ────────────────────────────────────────────────────────
+createViewer('shaft', scene => {
+  const group = new THREE.Group();
+  const mat = metalMat(0x8899aa);
+  const matKeyway = metalMat(0x667788, 0.45);
+  const matShoulder = metalMat(0x99aabb, 0.2);
+
+  // Shaft segments (stepped)
+  const segs = [
+    { r: 0.38, len: 1.0, x: -2.2 },
+    { r: 0.48, len: 0.8, x: -1.3 },
+    { r: 0.60, len: 1.6, x: -0.1 },
+    { r: 0.48, len: 0.8, x:  1.4 },
+    { r: 0.36, len: 0.9, x:  2.3 },
+  ];
+  segs.forEach(s => {
+    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(s.r, s.r, s.len, 48), mat.clone());
+    cyl.rotation.z = Math.PI / 2;
+    cyl.position.x = s.x;
+    cyl.castShadow = true;
+    group.add(cyl);
+  });
+
+  // Shoulders (rings)
+  [-0.85, 0.7].forEach(x => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.54, 0.06, 16, 32), matShoulder);
+    ring.rotation.y = Math.PI / 2;
+    ring.position.x = x;
+    group.add(ring);
+  });
+
+  // Keyway (box cutout approximation on top)
+  const kw = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.14, 0.32), matKeyway);
+  kw.position.set(-0.1, 0.58, 0);
+  group.add(kw);
+
+  // Centre drill marks (small cones at ends)
+  [-2.72, 2.78].forEach(x => {
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.18, 16), metalMat(0x556677, 0.5));
+    cone.rotation.z = x < 0 ? Math.PI / 2 : -Math.PI / 2;
+    cone.position.x = x;
+    group.add(cone);
+  });
+
+  group.rotation.x = 0.18;
+  scene.add(group);
+  return [group];
+});
+
+// ── ROBOTIC ARM ──────────────────────────────────────────────────
+createViewer('arm', scene => {
+  const group = new THREE.Group();
+
+  // Base
+  const baseMat = metalMat(0x3a4a5c, 0.4);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.95, 0.35, 32), baseMat);
+  base.position.y = -1.4;
+  base.castShadow = true;
+  group.add(base);
+
+  const baseTop = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.2, 32), metalMat(0x4a5a6e, 0.3));
+  baseTop.position.y = -1.1;
+  group.add(baseTop);
+
+  // Link material
+  const linkMat = metalMat(0x5577aa, 0.3);
+  const jointMat = metalMat(0xcc6622, 0.35);
+  const eeMatClaw = metalMat(0x8899aa, 0.4);
+
+  // Joint helper
+  function joint(x, y, z, r = 0.22) {
+    const j = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 20), jointMat);
+    j.position.set(x, y, z);
+    j.castShadow = true;
+    group.add(j);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.06, 10, 24), metalMat(0xdd7733, 0.3));
+    ring.position.set(x, y, z);
+    group.add(ring);
+  }
+
+  // Link helper (box beam)
+  function link(x1, y1, z1, x2, y2, z2, w = 0.2) {
+    const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1;
+    const len = Math.sqrt(dx*dx + dy*dy + dz*dz);
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(w, len, w * 0.7), linkMat.clone());
+    beam.position.set((x1+x2)/2, (y1+y2)/2, (z1+z2)/2);
+    beam.lookAt(x2, y2, z2);
+    beam.rotateX(Math.PI / 2);
+    beam.castShadow = true;
+    group.add(beam);
+  }
+
+  // Build arm links
+  link(0, -0.9, 0,  0.3, 0.1, 0);    // shoulder link
+  joint(0, -0.9, 0);
+  link(0.3, 0.1, 0,  0.9, 1.0, 0);   // upper arm
+  joint(0.3, 0.1, 0);
+  link(0.9, 1.0, 0,  1.2, 1.9, 0.2); // forearm
+  joint(0.9, 1.0, 0);
+  link(1.2, 1.9, 0.2, 1.5, 2.5, 0.1); // wrist
+  joint(1.2, 1.9, 0.2, 0.18);
+
+  // Pneumatic cylinder (on upper arm)
+  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.85, 16), metalMat(0x8899bb, 0.25));
+  cyl.position.set(0.55, 0.55, -0.35);
+  cyl.rotation.z = 0.3;
+  group.add(cyl);
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.5, 12), metalMat(0xccddee, 0.15));
+  rod.position.set(0.68, 0.28, -0.35);
+  rod.rotation.z = 0.3;
+  group.add(rod);
+
+  // End-effector (claw)
+  const efBase = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.12, 0.22), eeMatClaw);
+  efBase.position.set(1.53, 2.58, 0.07);
+  group.add(efBase);
+  [0.08, -0.08].forEach(offset => {
+    const finger = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.28, 0.07), eeMatClaw);
+    finger.position.set(1.53 + offset * 0.6, 2.73, 0.07);
+    finger.rotation.z = offset > 0 ? -0.15 : 0.15;
+    group.add(finger);
+  });
+
+  group.rotation.y = -0.3;
+  group.position.y = -0.3;
+  scene.add(group);
+  return [group];
+});
+
+// ── BATTERY MODULE ────────────────────────────────────────────────
+createViewer('battery', scene => {
+  const group = new THREE.Group();
+
+  const caseMat = plasticMat(0x2255aa, 0.6);
+  const cellMat = metalMat(0x445566, 0.5);
+  const tabMat  = metalMat(0xddbb44, 0.25);
+  const channelMat = new THREE.MeshStandardMaterial({ color: 0x4499cc, metalness: 0.1, roughness: 0.4, transparent: true, opacity: 0.75 });
+
+  // Outer housing
+  const outer = new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.0, 1.8), caseMat);
+  outer.castShadow = true;
+  group.add(outer);
+
+  // Coolant channel inlets (sides)
+  [-1.35, 1.35].forEach(x => {
+    const inlet = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.28, 12), metalMat(0x99bbcc, 0.3));
+    inlet.rotation.z = Math.PI / 2;
+    inlet.position.set(x, 0, 0.5);
+    group.add(inlet);
+  });
+
+  // Internal cell stack (visible through cutaway)
+  for (let i = -2; i <= 2; i++) {
+    const cell = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.78, 1.48), cellMat.clone());
+    cell.position.x = i * 0.48;
+    cell.castShadow = true;
+    group.add(cell);
+
+    // Separator lines
+    const sep = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.82, 1.52),
+      new THREE.MeshStandardMaterial({ color: 0x99aacc, metalness: 0, roughness: 0.8, transparent: true, opacity: 0.6 }));
+    sep.position.x = i * 0.48 + 0.21;
+    group.add(sep);
+  }
+
+  // Coolant channels (internal)
+  for (let i = -1; i <= 1; i++) {
+    const ch = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.1, 0.18), channelMat);
+    ch.position.set(0, i * 0.28, -0.5);
+    group.add(ch);
+  }
+
+  // Terminal tabs (top)
+  [[-1.1, 0xddbb44], [1.1, 0xcccccc]].forEach(([x, col]) => {
+    const tab = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.12), metalMat(col, 0.2));
+    tab.position.set(x, 0.65, 0);
+    group.add(tab);
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.14, 8), metalMat(0x888888, 0.3));
+    bolt.position.set(x, 0.82, 0);
+    group.add(bolt);
+  });
+
+  // BMS board (small PCB on top)
+  const pcb = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.06, 0.6),
+    new THREE.MeshStandardMaterial({ color: 0x225511, metalness: 0.05, roughness: 0.7 }));
+  pcb.position.set(0, 0.53, -0.5);
+  group.add(pcb);
+
+  group.rotation.x = 0.15;
+  group.rotation.y = 0.35;
+  scene.add(group);
+  return [group];
+});
+
+// ── Controls ──────────────────────────────────────────────────────
+function setWireframe(id, wire, btn) {
+  const v = viewers[id];
+  if (!v) return;
+  v.meshes.forEach(g => g.traverse(c => {
+    if (c.isMesh) {
+      if (Array.isArray(c.material)) c.material.forEach(m => m.wireframe = wire);
+      else c.material.wireframe = wire;
+    }
+  }));
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.cad-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function resetCamera(id) {
+  const v = viewers[id];
+  if (!v) return;
+  v.resetFn();
+}
+</script>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+    ring.style.transform = `translate(${mx - 18}px, ${my - 18}px)`;
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal, .timeline-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
